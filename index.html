@@ -9,14 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg1: #070510;
-      --bg2: #190d24;
-      --card: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #fff7fa;
-      --muted: #f3cbd9;
-      --accent: #ff6b9d;
-      --accent2: #ffb3c6;
+      --bg1: #120d1a;
+      --bg2: #24172e;
+      --card: rgba(255, 248, 250, 0.06);
+      --border: rgba(244, 214, 224, 0.16);
+      --text: #fbf4f6;
+      --muted: #dec8d2;
+      --accent: #e58fa8;
+      --accent2: #f4cbd6;
+      --gold: #f5dfb0;
     }
 
     * {
@@ -29,7 +30,10 @@
       min-height: 100vh;
       font-family: "Cairo", sans-serif;
       color: var(--text);
-      background: radial-gradient(circle at top, #28123a 0%, var(--bg2) 45%, var(--bg1) 100%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(196, 134, 162, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 85% 25%, rgba(128, 96, 152, 0.18) 0%, transparent 45%),
+        linear-gradient(165deg, var(--bg2) 0%, var(--bg1) 100%);
       padding: 24px 16px 60px;
       overflow-x: hidden;
       position: relative;
@@ -53,7 +57,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, rgba(40, 18, 58, 0.94), rgba(7, 5, 16, 0.98));
+      background: radial-gradient(circle at top, rgba(46, 29, 58, 0.94), rgba(16, 11, 24, 0.98));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       transition: opacity 0.45s ease, visibility 0.45s ease;
@@ -73,14 +77,14 @@
       border-radius: 26px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.55);
     }
 
     .lock-box h2 {
       font-size: 1.55rem;
       font-weight: 800;
       margin-bottom: 8px;
-      color: #fff;
+      color: var(--text);
     }
 
     .lock-box p {
@@ -93,9 +97,9 @@
       width: 100%;
       padding: 13px 16px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 179, 198, 0.35);
-      background: rgba(0, 0, 0, 0.35);
-      color: #fff;
+      border: 1px solid rgba(244, 203, 214, 0.28);
+      background: rgba(18, 12, 26, 0.45);
+      color: var(--text);
       font-family: "Cairo", sans-serif;
       font-size: 1rem;
       text-align: center;
@@ -105,6 +109,7 @@
 
     .lock-input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(229, 143, 168, 0.16);
     }
 
     .lock-btn {
@@ -113,23 +118,24 @@
       cursor: pointer;
       padding: 12px 18px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #d9467a);
+      background: linear-gradient(135deg, #df88a4, #b96b8f);
       color: #fff;
       font-family: "Cairo", sans-serif;
       font-size: 1rem;
       font-weight: 700;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     .lock-btn:hover {
       transform: translateY(-1px);
+      opacity: 0.96;
     }
 
     .lock-error {
       min-height: 22px;
       margin-top: 10px;
       font-size: 0.88rem;
-      color: #ff9ebb;
+      color: #f3b5c6;
     }
 
     .container {
@@ -146,10 +152,10 @@
       min-height: 390px;
       border-radius: 28px;
       border: 1px solid var(--border);
-      background: rgba(10, 6, 20, 0.5);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      background: rgba(24, 15, 34, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.42);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -163,8 +169,8 @@
     .stage-label {
       font-size: 0.92rem;
       color: var(--accent2);
-      background: rgba(255, 107, 157, 0.16);
-      border: 1px solid rgba(255, 179, 198, 0.3);
+      background: rgba(229, 143, 168, 0.14);
+      border: 1px solid rgba(244, 203, 214, 0.26);
       padding: 5px 16px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -187,7 +193,7 @@
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 32px 26px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.36);
       text-align: center;
     }
 
@@ -195,7 +201,7 @@
       font-size: clamp(1.8rem, 5vw, 2.5rem);
       font-weight: 800;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #fff, var(--accent2), #ff8fab);
+      background: linear-gradient(90deg, #fff8fa, var(--accent2), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -214,8 +220,8 @@
     }
 
     .msg {
-      background: rgba(255, 255, 255, 0.05);
-      border-right: 4px solid var(--accent);
+      background: rgba(255, 248, 250, 0.045);
+      border-right: 4px solid rgba(229, 143, 168, 0.78);
       border-radius: 16px;
       padding: 15px 18px;
       font-size: 1.05rem;
@@ -239,7 +245,7 @@
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 28px 22px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.36);
     }
 
     .star-list-title {
@@ -247,7 +253,7 @@
       font-size: 1.35rem;
       font-weight: 800;
       margin-bottom: 6px;
-      color: #fff;
+      color: var(--text);
     }
 
     .star-list-sub {
@@ -265,8 +271,8 @@
 
     .star-row {
       width: 100%;
-      border: 1px solid rgba(255, 179, 198, 0.25);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 203, 214, 0.2);
+      background: rgba(255, 248, 250, 0.035);
       border-radius: 18px;
       padding: 14px 16px;
       display: flex;
@@ -281,14 +287,14 @@
 
     .star-row:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 130, 178, 0.55);
-      background: rgba(255, 107, 157, 0.1);
+      border-color: rgba(229, 143, 168, 0.45);
+      background: rgba(229, 143, 168, 0.09);
     }
 
     .star-row.revealed {
-      border-color: rgba(255, 155, 195, 0.7);
-      background: rgba(255, 107, 157, 0.14);
-      box-shadow: 0 8px 24px rgba(255, 107, 157, 0.16);
+      border-color: rgba(245, 223, 176, 0.55);
+      background: rgba(229, 143, 168, 0.12);
+      box-shadow: 0 8px 24px rgba(185, 107, 143, 0.14);
     }
 
     .star-icon {
@@ -299,15 +305,15 @@
       display: grid;
       place-items: center;
       font-size: 1.35rem;
-      background: rgba(255, 246, 214, 0.1);
-      box-shadow: 0 0 14px rgba(255, 240, 190, 0.35);
+      background: rgba(245, 223, 176, 0.1);
+      box-shadow: 0 0 14px rgba(245, 223, 176, 0.22);
       transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     }
 
     .star-row.revealed .star-icon {
-      transform: scale(1.08) rotate(12deg);
-      background: rgba(255, 107, 157, 0.28);
-      box-shadow: 0 0 20px rgba(255, 107, 157, 0.85);
+      transform: scale(1.06) rotate(10deg);
+      background: rgba(229, 143, 168, 0.22);
+      box-shadow: 0 0 18px rgba(229, 143, 168, 0.45);
     }
 
     .star-content {
@@ -326,12 +332,12 @@
     .star-msg {
       font-size: 1.02rem;
       line-height: 1.7;
-      color: rgba(255, 247, 250, 0.62);
+      color: rgba(251, 244, 246, 0.65);
       transition: color 0.25s ease;
     }
 
     .star-row.revealed .star-msg {
-      color: #fff;
+      color: #fff9fb;
       font-weight: 600;
     }
 
@@ -434,9 +440,9 @@
       bgStars = Array.from({ length: 130 }, () => ({
         x: Math.random() * skyCanvas.width,
         y: Math.random() * skyCanvas.height,
-        r: Math.random() * 1.5 + 0.3,
+        r: Math.random() * 1.45 + 0.3,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.015 + Math.random() * 0.02
+        speed: 0.012 + Math.random() * 0.016
       }));
     }
 
@@ -444,10 +450,10 @@
       skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
       for (const s of bgStars) {
         s.phase += s.speed;
-        const alpha = 0.2 + 0.65 * ((Math.sin(s.phase) + 1) / 2);
+        const alpha = 0.16 + 0.52 * ((Math.sin(s.phase) + 1) / 2);
         skyCtx.beginPath();
         skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        skyCtx.fillStyle = `rgba(255, 244, 250, ${alpha.toFixed(2)})`;
+        skyCtx.fillStyle = `rgba(248, 232, 238, ${alpha.toFixed(2)})`;
         skyCtx.fill();
       }
       requestAnimationFrame(drawSky);
@@ -531,7 +537,7 @@
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.shadowColor = glow;
-      ctx.shadowBlur = 14;
+      ctx.shadowBlur = 11;
       ctx.fill();
       ctx.restore();
     }
@@ -604,8 +610,8 @@
           }
         }
         if (collectedCount === STAR_COUNT) hCtx.closePath();
-        hCtx.strokeStyle = "rgba(255, 130, 178, 0.35)";
-        hCtx.lineWidth = 1.6;
+        hCtx.strokeStyle = "rgba(235, 166, 188, 0.34)";
+        hCtx.lineWidth = 1.5;
         hCtx.stroke();
       }
 
@@ -614,8 +620,8 @@
           s.x += (s.tx - s.x) * 0.09;
           s.y += (s.ty - s.y) * 0.09;
         }
-        s.twinkle += 0.05;
-        const pulse = 1 + 0.14 * Math.sin(s.twinkle);
+        s.twinkle += 0.045;
+        const pulse = 1 + 0.12 * Math.sin(s.twinkle);
 
         drawStarShape(
           hCtx,
@@ -624,8 +630,8 @@
           5,
           (s.collected ? 7.5 : 10.5) * pulse,
           (s.collected ? 3.5 : 4.8) * pulse,
-          s.collected ? "#ff8fb8" : "#fff6d6",
-          s.collected ? "rgba(255, 107, 157, 0.9)" : "rgba(255, 240, 190, 0.85)"
+          s.collected ? "#ebb0c3" : "#f5e3ba",
+          s.collected ? "rgba(229, 143, 168, 0.6)" : "rgba(245, 223, 176, 0.52)"
         );
       }
 
@@ -633,12 +639,12 @@
         textAlpha = Math.min(1, textAlpha + 0.025);
         hCtx.save();
         hCtx.globalAlpha = textAlpha;
-        hCtx.fillStyle = "#fff5f9";
+        hCtx.fillStyle = "#fff6f8";
         hCtx.textAlign = "center";
         hCtx.textBaseline = "middle";
         hCtx.font = '700 28px "Aref Ruqaa", serif';
-        hCtx.shadowColor = "rgba(255, 107, 157, 0.95)";
-        hCtx.shadowBlur = 18;
+        hCtx.shadowColor = "rgba(229, 143, 168, 0.65)";
+        hCtx.shadowBlur = 14;
         hCtx.fillText("انتِ سمائي ونجومي وقمري", cx, cy + 8);
         hCtx.restore();
       }
