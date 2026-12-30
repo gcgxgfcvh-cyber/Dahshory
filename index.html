@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg1: #120d1a;
-      --bg2: #24172e;
-      --card: rgba(255, 248, 250, 0.06);
-      --border: rgba(244, 214, 224, 0.16);
-      --text: #fbf4f6;
-      --muted: #dec8d2;
-      --accent: #e58fa8;
-      --accent2: #f4cbd6;
-      --gold: #f5dfb0;
+      --bg1: #cfa992;
+      --bg2: #e4c9b8;
+      --card: rgba(250, 236, 226, 0.72);
+      --border: rgba(168, 72, 28, 0.22);
+      --text: #3d1d10;
+      --muted: #754732;
+      --accent: #c94e1c;
+      --accent2: #a93c12;
+      --flower-glow: #e46b32;
     }
 
     * {
@@ -31,9 +31,9 @@
       font-family: "Cairo", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 50% 0%, rgba(196, 134, 162, 0.22) 0%, transparent 52%),
-        radial-gradient(circle at 85% 25%, rgba(128, 96, 152, 0.18) 0%, transparent 45%),
-        linear-gradient(165deg, var(--bg2) 0%, var(--bg1) 100%);
+        radial-gradient(circle at 75% 42%, rgba(212, 92, 36, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 28% 34%, rgba(196, 82, 32, 0.16) 0%, transparent 38%),
+        linear-gradient(175deg, var(--bg2) 0%, #dcc0ae 52%, var(--bg1) 100%);
       padding: 24px 16px 60px;
       overflow-x: hidden;
       position: relative;
@@ -57,7 +57,9 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, rgba(46, 29, 58, 0.94), rgba(16, 11, 24, 0.98));
+      background:
+        radial-gradient(circle at 65% 45%, rgba(201, 78, 28, 0.28), transparent 55%),
+        linear-gradient(170deg, rgba(228, 201, 184, 0.96), rgba(198, 157, 134, 0.98));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       transition: opacity 0.45s ease, visibility 0.45s ease;
@@ -72,12 +74,12 @@
     .lock-box {
       width: 100%;
       max-width: 400px;
-      background: var(--card);
+      background: rgba(251, 239, 230, 0.84);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.55);
+      box-shadow: 0 24px 70px rgba(92, 36, 14, 0.22);
     }
 
     .lock-box h2 {
@@ -97,8 +99,8 @@
       width: 100%;
       padding: 13px 16px;
       border-radius: 14px;
-      border: 1px solid rgba(244, 203, 214, 0.28);
-      background: rgba(18, 12, 26, 0.45);
+      border: 1px solid rgba(169, 60, 18, 0.3);
+      background: rgba(255, 249, 245, 0.78);
       color: var(--text);
       font-family: "Cairo", sans-serif;
       font-size: 1rem;
@@ -109,7 +111,7 @@
 
     .lock-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(229, 143, 168, 0.16);
+      box-shadow: 0 0 0 3px rgba(201, 78, 28, 0.16);
     }
 
     .lock-btn {
@@ -118,8 +120,8 @@
       cursor: pointer;
       padding: 12px 18px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #df88a4, #b96b8f);
-      color: #fff;
+      background: linear-gradient(135deg, #d65a24, #9f3510);
+      color: #fff6f1;
       font-family: "Cairo", sans-serif;
       font-size: 1rem;
       font-weight: 700;
@@ -135,7 +137,8 @@
       min-height: 22px;
       margin-top: 10px;
       font-size: 0.88rem;
-      color: #f3b5c6;
+      color: #9e2d0b;
+      font-weight: 600;
     }
 
     .container {
@@ -152,10 +155,12 @@
       min-height: 390px;
       border-radius: 28px;
       border: 1px solid var(--border);
-      background: rgba(24, 15, 34, 0.52);
+      background:
+        radial-gradient(circle at center, rgba(217, 94, 38, 0.16), transparent 68%),
+        rgba(248, 232, 221, 0.62);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.42);
+      box-shadow: 0 24px 70px rgba(96, 40, 16, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -169,8 +174,9 @@
     .stage-label {
       font-size: 0.92rem;
       color: var(--accent2);
-      background: rgba(229, 143, 168, 0.14);
-      border: 1px solid rgba(244, 203, 214, 0.26);
+      font-weight: 700;
+      background: rgba(201, 78, 28, 0.12);
+      border: 1px solid rgba(169, 60, 18, 0.25);
       padding: 5px 16px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -193,7 +199,7 @@
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 32px 26px;
-      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.36);
+      box-shadow: 0 24px 70px rgba(96, 40, 16, 0.14);
       text-align: center;
     }
 
@@ -201,7 +207,7 @@
       font-size: clamp(1.8rem, 5vw, 2.5rem);
       font-weight: 800;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #fff8fa, var(--accent2), var(--gold));
+      background: linear-gradient(90deg, #8e2b0b, #d45822, #5c2410);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -210,6 +216,7 @@
       color: var(--muted);
       font-size: 1rem;
       margin-bottom: 24px;
+      font-weight: 600;
     }
 
     .messages {
@@ -220,8 +227,8 @@
     }
 
     .msg {
-      background: rgba(255, 248, 250, 0.045);
-      border-right: 4px solid rgba(229, 143, 168, 0.78);
+      background: rgba(255, 249, 245, 0.62);
+      border-right: 4px solid var(--accent);
       border-radius: 16px;
       padding: 15px 18px;
       font-size: 1.05rem;
@@ -232,7 +239,7 @@
     .signature {
       font-size: 1rem;
       color: var(--accent2);
-      font-weight: 700;
+      font-weight: 800;
       text-align: left;
     }
 
@@ -245,7 +252,7 @@
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 28px 22px;
-      box-shadow: 0 24px 70px rgba(8, 4, 14, 0.36);
+      box-shadow: 0 24px 70px rgba(96, 40, 16, 0.14);
     }
 
     .star-list-title {
@@ -271,8 +278,8 @@
 
     .star-row {
       width: 100%;
-      border: 1px solid rgba(244, 203, 214, 0.2);
-      background: rgba(255, 248, 250, 0.035);
+      border: 1px solid rgba(169, 60, 18, 0.22);
+      background: rgba(255, 249, 245, 0.54);
       border-radius: 18px;
       padding: 14px 16px;
       display: flex;
@@ -287,14 +294,14 @@
 
     .star-row:hover {
       transform: translateY(-2px);
-      border-color: rgba(229, 143, 168, 0.45);
-      background: rgba(229, 143, 168, 0.09);
+      border-color: rgba(201, 78, 28, 0.5);
+      background: rgba(255, 246, 240, 0.85);
     }
 
     .star-row.revealed {
-      border-color: rgba(245, 223, 176, 0.55);
-      background: rgba(229, 143, 168, 0.12);
-      box-shadow: 0 8px 24px rgba(185, 107, 143, 0.14);
+      border-color: rgba(169, 60, 18, 0.62);
+      background: rgba(226, 112, 58, 0.16);
+      box-shadow: 0 8px 24px rgba(169, 60, 18, 0.14);
     }
 
     .star-icon {
@@ -305,15 +312,15 @@
       display: grid;
       place-items: center;
       font-size: 1.35rem;
-      background: rgba(245, 223, 176, 0.1);
-      box-shadow: 0 0 14px rgba(245, 223, 176, 0.22);
+      background: rgba(212, 92, 36, 0.14);
+      box-shadow: 0 0 14px rgba(212, 92, 36, 0.22);
       transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     }
 
     .star-row.revealed .star-icon {
       transform: scale(1.06) rotate(10deg);
-      background: rgba(229, 143, 168, 0.22);
-      box-shadow: 0 0 18px rgba(229, 143, 168, 0.45);
+      background: rgba(201, 78, 28, 0.25);
+      box-shadow: 0 0 18px rgba(201, 78, 28, 0.38);
     }
 
     .star-content {
@@ -332,13 +339,13 @@
     .star-msg {
       font-size: 1.02rem;
       line-height: 1.7;
-      color: rgba(251, 244, 246, 0.65);
+      color: rgba(61, 29, 16, 0.72);
       transition: color 0.25s ease;
     }
 
     .star-row.revealed .star-msg {
-      color: #fff9fb;
-      font-weight: 600;
+      color: #2f1308;
+      font-weight: 700;
     }
 
     /* مشغل الأغنية مخفي تمامًا عن الواجهة */
@@ -429,7 +436,7 @@
       }
     });
 
-    // 1) سماء خلفية ثابتة/لامعة للزينة
+    // 1) سماء خلفية ناعمة بألوان الصورة
     const skyCanvas = document.getElementById("skyCanvas");
     const skyCtx = skyCanvas.getContext("2d");
     let bgStars = [];
@@ -437,12 +444,13 @@
     function resizeSky() {
       skyCanvas.width = window.innerWidth;
       skyCanvas.height = window.innerHeight;
-      bgStars = Array.from({ length: 130 }, () => ({
+      bgStars = Array.from({ length: 120 }, () => ({
         x: Math.random() * skyCanvas.width,
         y: Math.random() * skyCanvas.height,
-        r: Math.random() * 1.45 + 0.3,
+        r: Math.random() * 1.7 + 0.4,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.012 + Math.random() * 0.016
+        speed: 0.012 + Math.random() * 0.016,
+        warm: Math.random() > 0.45
       }));
     }
 
@@ -450,10 +458,12 @@
       skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
       for (const s of bgStars) {
         s.phase += s.speed;
-        const alpha = 0.16 + 0.52 * ((Math.sin(s.phase) + 1) / 2);
+        const alpha = 0.14 + 0.36 * ((Math.sin(s.phase) + 1) / 2);
         skyCtx.beginPath();
         skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        skyCtx.fillStyle = `rgba(248, 232, 238, ${alpha.toFixed(2)})`;
+        skyCtx.fillStyle = s.warm
+          ? `rgba(205, 82, 30, ${alpha.toFixed(2)})`
+          : `rgba(255, 244, 236, ${alpha.toFixed(2)})`;
         skyCtx.fill();
       }
       requestAnimationFrame(drawSky);
@@ -610,8 +620,8 @@
           }
         }
         if (collectedCount === STAR_COUNT) hCtx.closePath();
-        hCtx.strokeStyle = "rgba(235, 166, 188, 0.34)";
-        hCtx.lineWidth = 1.5;
+        hCtx.strokeStyle = "rgba(196, 74, 24, 0.42)";
+        hCtx.lineWidth = 1.6;
         hCtx.stroke();
       }
 
@@ -630,8 +640,8 @@
           5,
           (s.collected ? 7.5 : 10.5) * pulse,
           (s.collected ? 3.5 : 4.8) * pulse,
-          s.collected ? "#ebb0c3" : "#f5e3ba",
-          s.collected ? "rgba(229, 143, 168, 0.6)" : "rgba(245, 223, 176, 0.52)"
+          s.collected ? "#c84b18" : "#fff4ea",
+          s.collected ? "rgba(217, 94, 38, 0.55)" : "rgba(200, 75, 24, 0.35)"
         );
       }
 
@@ -639,12 +649,12 @@
         textAlpha = Math.min(1, textAlpha + 0.025);
         hCtx.save();
         hCtx.globalAlpha = textAlpha;
-        hCtx.fillStyle = "#fff6f8";
+        hCtx.fillStyle = "#7e2609";
         hCtx.textAlign = "center";
         hCtx.textBaseline = "middle";
         hCtx.font = '700 28px "Aref Ruqaa", serif';
-        hCtx.shadowColor = "rgba(229, 143, 168, 0.65)";
-        hCtx.shadowBlur = 14;
+        hCtx.shadowColor = "rgba(247, 224, 208, 0.9)";
+        hCtx.shadowBlur = 10;
         hCtx.fillText("انتِ سمائي ونجومي وقمري", cx, cy + 8);
         hCtx.restore();
       }
