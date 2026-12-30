@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عبد الرحمن ❤️ هنا — ديوان الهوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cherry: #7c1428;
+      --cherry-bright: #a61c37;
+      --cherry-glow: rgba(166, 28, 55, 0.55);
+      --ivory: #f6efe4;
+      --ivory-soft: rgba(246, 239, 228, 0.72);
+      --ivory-border: rgba(246, 239, 228, 0.24);
+      --bg-card: rgba(34, 7, 13, 0.86);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(124, 20, 40, 0.26), transparent 48%),
+        radial-gradient(circle at 80% 25%, rgba(246, 239, 228, 0.08), transparent 52%),
+        linear-gradient(160deg, #160408 0%, #2a0810 55%, #140307 100%);
+      color: var(--ivory);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+      transition: background 0.9s ease;
+    }
+
+    .hidden-audio {
+      display: none;
+    }
+
+    .light-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.16;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(166, 28, 55, 0.45), transparent 56%),
+        radial-gradient(circle at 50% 70%, rgba(246, 239, 228, 0.22), transparent 62%);
+      transition: opacity 0.9s ease;
+    }
+
+    body.lit .light-overlay {
+      opacity: 1;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(246, 239, 228, 0.18);
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 6px rgba(166, 28, 55, 0.35));
+      transition: color 0.8s ease, filter 0.8s ease;
+    }
+
+    body.lit .bg-heart {
+      color: rgba(246, 239, 228, 0.62);
+      filter: drop-shadow(0 0 14px rgba(166, 28, 55, 0.9));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 24px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(124, 20, 40, 0.24), rgba(246, 239, 228, 0.04));
+      border: 1px solid var(--ivory-border);
+      box-shadow: 0 0 22px rgba(0, 0, 0, 0.55);
+      margin-bottom: 42px;
+      backdrop-filter: blur(8px);
+      transition: box-shadow 0.8s ease, border-color 0.8s ease, background 0.8s ease;
+    }
+
+    body.lit header {
+      background: linear-gradient(145deg, rgba(166, 28, 55, 0.36), rgba(246, 239, 228, 0.11));
+      border-color: rgba(246, 239, 228, 0.65);
+      box-shadow: 0 0 65px var(--cherry-glow), inset 0 0 42px rgba(246, 239, 228, 0.14);
+    }
+
+    .names {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: var(--ivory-soft);
+      text-shadow: 0 0 8px rgba(246, 239, 228, 0.16);
+      line-height: 1.3;
+      transition: color 0.8s ease, text-shadow 0.8s ease;
+    }
+
+    body.lit .names {
+      color: var(--ivory);
+      text-shadow: 0 0 24px rgba(246, 239, 228, 0.72), 0 0 52px var(--cherry-glow);
+    }
+
+    .names span.heart-sep {
+      color: var(--cherry-bright);
+      display: inline-block;
+      margin: 0 10px;
+      animation: pulse 1.6s ease-in-out infinite;
+      text-shadow: 0 0 14px rgba(246, 239, 228, 0.35);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      color: var(--ivory-soft);
+      font-size: 1.05rem;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      color: var(--ivory-soft);
+      text-align: center;
+      margin: 46px 0 24px;
+      text-shadow: 0 0 6px rgba(124, 20, 40, 0.3);
+      transition: color 0.8s ease, text-shadow 0.8s ease;
+    }
+
+    body.lit .section-title {
+      color: var(--ivory);
+      text-shadow: 0 0 22px rgba(246, 239, 228, 0.65), 0 0 42px var(--cherry-glow);
+    }
+
+    .poems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .poem-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--ivory-border);
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.45s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      filter: brightness(0.74);
+    }
+
+    .poem-card:hover {
+      filter: brightness(0.96);
+      border-color: rgba(246, 239, 228, 0.55);
+      box-shadow: 0 0 26px rgba(166, 28, 55, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .poem-card.revealed {
+      filter: brightness(1.08);
+      border-color: var(--ivory);
+      background: linear-gradient(160deg, var(--cherry-bright), var(--cherry) 58%, #26060d 100%);
+      box-shadow: 0 0 45px var(--cherry-glow), 0 0 80px rgba(246, 239, 228, 0.24);
+    }
+
+    .poem-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      color: var(--ivory);
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(246, 239, 228, 0.14);
+      border: 1px solid rgba(246, 239, 228, 0.42);
+      color: var(--ivory);
+      font-size: 0.8rem;
+    }
+
+    .poem-cover {
+      text-align: center;
+      padding: 26px 10px;
+      color: var(--ivory-soft);
+      transition: opacity 0.3s ease;
+    }
+
+    .poem-cover .lock-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 8px rgba(246, 239, 228, 0.45));
+    }
+
+    .poem-body {
+      display: none;
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      line-height: 2;
+      color: var(--ivory);
+      text-align: center;
+      text-shadow: 0 0 18px rgba(246, 239, 228, 0.55);
+      animation: glowReveal 0.7s ease forwards;
+    }
+
+    .poem-card.revealed .poem-cover { display: none; }
+    .poem-card.revealed .poem-body { display: block; }
+
+    @keyframes glowReveal {
+      from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+      }
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.6rem;
+      animation: burst 1.25s ease-out forwards;
+      filter: drop-shadow(0 0 14px rgba(246, 239, 228, 0.85));
+    }
+
+    @keyframes burst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.7) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-slot {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px dashed rgba(246, 239, 228, 0.36);
+      background: linear-gradient(160deg, rgba(124, 20, 40, 0.24), rgba(246, 239, 228, 0.04));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.45);
+      transition: 0.4s ease;
+    }
+
+    .photo-slot:hover {
+      border-color: var(--ivory);
+      box-shadow: 0 0 26px var(--cherry-glow);
+    }
+
+    body.lit .photo-slot {
+      border-color: rgba(246, 239, 228, 0.72);
+      box-shadow: 0 0 24px rgba(166, 28, 55, 0.32);
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
+    }
+
+    .photo-slot.has-photo img {
+      display: block;
+    }
+
+    .photo-slot.has-photo .photo-placeholder {
+      display: none;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      z-index: 1;
+      color: var(--ivory);
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-shadow: 0 0 12px rgba(22, 4, 8, 0.95);
+    }
+
+    .photo-num {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      background: var(--cherry);
+      color: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      color: var(--ivory-soft);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="light-overlay"></div>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- مشغل أغنية مخفي -->
+  <audio id="bgAudio" class="hidden-audio" autoplay loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="container">
+    <header>
+      <div class="names">
+        عبد الرحمن <span class="heart-sep">♥</span> هنا
+      </div>
+      <p class="subtitle">مخبأ خافت للذكريات، يضيء بلمسة على القصائد</p>
+    </header>
+
+    <h2 class="section-title">✨ قصائد مخفية (اضغط لتضيء وتشتغل الأغنية)</h2>
+    <div class="poems-grid" id="poemsGrid"></div>
+
+    <h2 class="section-title">📸 ذكرياتنا الجميلة</h2>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="photo-slot"><span class="photo-num">1 / 20</span><img src="s1.jpg" alt="صورة 1" /><div class="photo-placeholder">s1.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">2 / 20</span><img src="s2.jpg" alt="صورة 2" /><div class="photo-placeholder">s2.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">3 / 20</span><img src="s3.jpg" alt="صورة 3" /><div class="photo-placeholder">s3.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">4 / 20</span><img src="s4.jpg" alt="صورة 4" /><div class="photo-placeholder">s4.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">5 / 20</span><img src="s5.jpg" alt="صورة 5" /><div class="photo-placeholder">s5.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">6 / 20</span><img src="s6.jpg" alt="صورة 6" /><div class="photo-placeholder">s6.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">7 / 20</span><img src="s7.jpg" alt="صورة 7" /><div class="photo-placeholder">s7.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">8 / 20</span><img src="s8.jpg" alt="صورة 8" /><div class="photo-placeholder">s8.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">9 / 20</span><img src="s9.jpg" alt="صورة 9" /><div class="photo-placeholder">s9.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">10 / 20</span><img src="s10.jpg" alt="صورة 10" /><div class="photo-placeholder">s10.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">11 / 20</span><img src="s11.jpg" alt="صورة 11" /><div class="photo-placeholder">s11.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">12 / 20</span><img src="s12.jpg" alt="صورة 12" /><div class="photo-placeholder">s12.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">13 / 20</span><img src="s13.jpg" alt="صورة 13" /><div class="photo-placeholder">s13.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">14 / 20</span><img src="s14.jpg" alt="صورة 14" /><div class="photo-placeholder">s14.jpg</div></div>
+      <div class="photo-slot"><span class="photo-num">15 / 20</span><img src="s15.png" alt="صورة 15" /><div class="photo-placeholder">s15.png</div></div>
+      <div class="photo-slot"><span class="photo-num">16 / 20</span><img src="s16.png" alt="صورة 16" /><div class="photo-placeholder">s16.png</div></div>
+      <div class="photo-slot"><span class="photo-num">17 / 20</span><img src="s17.png" alt="صورة 17" /><div class="photo-placeholder">s17.png</div></div>
+      <div class="photo-slot"><span class="photo-num">18 / 20</span><img src="s18.png" alt="صورة 18" /><div class="photo-placeholder">s18.png</div></div>
+      <div class="photo-slot"><span class="photo-num">19 / 20</span><img src="s19.png" alt="صورة 19" /><div class="photo-placeholder">s19.png</div></div>
+      <div class="photo-slot"><span class="photo-num">20 / 20</span><img src="s20.png" alt="صورة 20" /><div class="photo-placeholder">s20.png</div></div>
+    </div>
+
+    <footer>صُمم بحب من عبد الرحمن لـ هنا</footer>
+  </div>
+
+  <script>
+    const poems = [
+      {
+        tag: "بحبك",
+        lines: "أحبّكِ جدّاً، وأعرفُ أنّ الطريقَ إلى المستحيلِ طويل\nوأعرفُ أنّكِ ستّ النساءِ، وليسَ لديّ بديل"
+      },
+      {
+        tag: "يا",
+        lines: "دارت الأيام ومرت، وافتكرنا اللي فات\nوالليالي الحلوة غنّت، للغرام أجمل حكايات"
+      },
+      {
+        tag: "هنونه",
+        lines: "على هذه الأرض ما يستحقُّ الحياة\nتردّدُ أبريل، رائحةُ الخبز، وجهُكِ إنّي أُحبّك"
+      },
+      {
+        tag: "❤",
+        lines: "رجعوني عنيك لأيامي اللي راحوا\nعلموني أندم على الماضي وجراحه\nاللي شفته قبل ما تشوفك عنيا\nعمر ضايع يحسبوه إزاي عليّا"
+      },
+      {
+        tag: "❤",
+        lines: "أمرُّ على الدّيارِ ديارِ ليلى، أُقبّلُ ذا الجدارَ وذا الجدارا\nوما حبُّ الدّيارِ شغفنَ قلبي، ولكنْ حبُّ مَن سكنَ الدّيارا"
+      },
+      {
+        tag: "❤",
+        lines: "يا حبيبي يا ملاكي، يا حياتي يا هنايا\nكل شيء في الدنيا يحلى، لما تبقى إنت معايا"
+      }
+    ];
+
+    const poemsGrid = document.getElementById("poemsGrid");
+    const audio = document.getElementById("bgAudio");
+
+    function updateAmbientLighting() {
+      const anyRevealed = document.querySelectorAll(".poem-card.revealed").length > 0;
+      document.body.classList.toggle("lit", anyRevealed);
+    }
+
+    poems.forEach((p, idx) => {
+      const card = document.createElement("article");
+      card.className = "poem-card";
+      card.innerHTML = `
+        <div class="poem-meta">
+          <span>لكِ يا ست النساء</span>
+          <span class="badge">${p.tag}</span>
+        </div>
+        <div class="poem-cover">
+          <span class="lock-icon">💌</span>
+          <div>قصيدة مخفية #${idx + 1} — اضغط لتظهر وتضيء</div>
+        </div>
+        <div class="poem-body">${p.lines.replace(/\n/g, "<br>")}</div>
+      `;
+
+      card.addEventListener("click", (e) => {
+        card.classList.toggle("revealed");
+        updateAmbientLighting();
+        spawnHeartBurst(e.clientX, e.clientY);
+
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        }
+      });
+
+      poemsGrid.appendChild(card);
+    });
+
+    // تفعيل الصور تلقائيًا عند تحميلها بنجاح
+    document.querySelectorAll(".photo-slot").forEach((slot) => {
+      const img = slot.querySelector("img");
+      img.addEventListener("load", () => slot.classList.add("has-photo"));
+      img.addEventListener("error", () => slot.classList.remove("has-photo"));
+      if (img.complete && img.naturalWidth > 0) {
+        slot.classList.add("has-photo");
+      }
+    });
+
+    function spawnHeartBurst(x, y) {
+      const symbols = ["♥", "🍒", "✨", "🍰", "♥"];
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement("span");
+        h.className = "burst-heart";
+        h.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 70 + Math.random() * 105;
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        h.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+        h.style.setProperty("--rot", (Math.random() * 70 - 35) + "deg");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1250);
+      }
+    }
+
+    const heartsBg = document.getElementById("heartsBg");
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement("span");
+      heart.className = "bg-heart";
+      heart.textContent = i % 3 === 0 ? "😍" : "♥";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.fontSize = (14 + Math.random() * 22) + "px";
+      heart.style.animationDuration = (9 + Math.random() * 10) + "s";
+      heart.style.animationDelay = (Math.random() * 8) + "s";
+      heartsBg.appendChild(heart);
+    }
+
+    window.addEventListener("load", () => {
+      audio.play().catch(() => {});
+    });
+
+    document.addEventListener("click", function unlockAudio() {
+      audio.play().catch(() => {});
+      document.removeEventListener("click", unlockAudio);
+    }, { once: true });
+  </script>
+</body>
+</html>
